@@ -13,6 +13,9 @@
 <title>Art Therapy Platform</title>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="blanks.js?v=1"></script>
+<script src="blanks-art.js?v=1"></script>
+<script src="wishmap.js?v=1"></script>
 <style>
 /* Тема «Акварель» — одна для всех языков */
 :root, html[data-lang="ru"], html[data-lang="kz"], html[data-lang="uz"], html[data-lang="uzl"] {
@@ -514,6 +517,7 @@ function videoEmbed(url){
   else return `<p><a href="${esc(u)}" target="_blank" rel="noopener">▶ ${esc(u)}</a></p>`;
   return `<div class="video"><iframe src="${esc(u)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
 }
+window.BLANKS_CTX = () => ({ lang:S.lang, prefix:P, user:S.user && S.user.id, brand:"Art Therapy Platform", site:"art.bncenter.kz", accent:"#2bb3a6" });
 function figureHtml(url, cap){
   const u = esc(url), media = /\.(mp4|webm)(\?|$)/i.test(url)
     ? `<video src="${u}" autoplay muted loop playsinline controls preload="metadata"></video>`
@@ -526,6 +530,9 @@ function textHtml(src){
   return src.replace(/\r/g, "").split(/\n{2,}/).map(block => {
     const fm = block.trim().match(/^!\[([^\]]*)\]\((\S+?)\)$/);
     if (fm) return figureHtml(fm[2], fm[1]);
+    const bm = block.trim().match(/^\[\[blank:([\w-]+)\]\]$/);
+    if (bm) return `<div data-blank="${esc(bm[1])}"></div>`;
+    if (block.trim() === "[[wishmap]]") return `<div data-wishmap="1"></div>`;
     const lines = block.split("\n");
     if (lines.every(l => /^\s*-\s+/.test(l))) return "<ul>" + lines.map(l => "<li>" + inline(l.replace(/^\s*-\s+/, "")) + "</li>").join("") + "</ul>";
     return lines.map(l => /^##\s+/.test(l) ? "<h3>" + inline(l.replace(/^##\s+/, "")) + "</h3>" : null).every(x => x)
@@ -548,6 +555,8 @@ async function renderMaterial(m, id){
       ${textHtml(L(x,"body"))}
       ${x.source ? `<p class="muted" style="margin-top:22px">📚 ${t("srcLabel")}: ${esc(x.source)}</p>` : ""}
     </div>`;
+  if (window.Blanks) Blanks.mountAll(m);
+  if (window.WishMap) WishMap.mountAll(m);
 }
 async function toggleFav(id){
   if (S.favs.has(id)) { await sb.from(P + "_favorites").delete().eq("user_id", S.user.id).eq("material_id", id); S.favs.delete(id); }
