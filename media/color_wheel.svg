@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520"><defs></defs><rect width="520" height="520" fill="#fffdf8"/>
+<path d="M260 260 L260 30 A230 230 0 0 1 422.6 97.4Z" fill="#fffdf8" stroke="#222326" stroke-width="3"/>
+<path d="M260 260 L260 30 A230 230 0 0 1 422.6 97.4Z" fill="#fdd835" stroke="#222326" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.0833;0.1333;0.9500;1.0000" dur="12s" repeatCount="indefinite"/></path>
+<circle cx="323.4" cy="107" r="18" fill="#fff" stroke="#222326" stroke-width="2"/><text x="323.4" y="113" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#222326">1</text>
+<path d="M260 260 L422.6 97.4 A230 230 0 0 1 490 260Z" fill="#fffdf8" stroke="#222326" stroke-width="3"/>
+<path d="M260 260 L422.6 97.4 A230 230 0 0 1 490 260Z" fill="#5c6bc0" stroke="#222326" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.1583;0.2083;0.9500;1.0000" dur="12s" repeatCount="indefinite"/></path>
+<circle cx="413" cy="196.6" r="18" fill="#fff" stroke="#222326" stroke-width="2"/><text x="413" y="202.6" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#222326">2</text>
+<path d="M260 260 L490 260 A230 230 0 0 1 422.6 422.6Z" fill="#fffdf8" stroke="#222326" stroke-width="3"/>
+<path d="M260 260 L490 260 A230 230 0 0 1 422.6 422.6Z" fill="#e53935" stroke="#222326" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.2333;0.2833;0.9500;1.0000" dur="12s" repeatCount="indefinite"/></path>
+<circle cx="413" cy="323.4" r="18" fill="#fff" stroke="#222326" stroke-width="2"/><text x="413" y="329.4" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#222326">3</text>
+<path d="M260 260 L422.6 422.6 A230 230 0 0 1 260 490Z" fill="#fffdf8" stroke="#222326" stroke-width="3"/>
+<path d="M260 260 L422.6 422.6 A230 230 0 0 1 260 490Z" fill="#6d4c41" stroke="#222326" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.3083;0.3583;0.9500;1.0000" dur="12s" repeatCount="indefinite"/></path>
+<circle cx="323.4" cy="413" r="18" fill="#fff" stroke="#222326" stroke-width="2"/><text x="323.4" y="419" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#222326">4</text>
+<path d="M260 260 L260 490 A230 230 0 0 1 97.4 422.6Z" fill="#fffdf8" stroke="#222326" stroke-width="3"/>
+<path d="M260 260 L260 490 A230 230 0 0 1 97.4 422.6Z" fill="#81c784" stroke="#222326" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.3833;0.4333;0.9500;1.0000" dur="12s" repeatCount="indefinite"/></path>
+<circle cx="196.6" cy="413" r="18" fill="#fff" stroke="#222326" stroke-width="2"/><text x="196.6" y="419" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#222326">5</text>
+<path d="M260 260 L97.4 422.6 A230 230 0 0 1 30 260Z" fill="#fffdf8" stroke="#222326" stroke-width="3"/>
+<path d="M260 260 L97.4 422.6 A230 230 0 0 1 30 260Z" fill="#f48fb1" stroke="#222326" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.4583;0.5083;0.9500;1.0000" dur="12s" repeatCount="indefinite"/></path>
+<circle cx="107" cy="323.4" r="18" fill="#fff" stroke="#222326" stroke-width="2"/><text x="107" y="329.4" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#222326">6</text>
+<path d="M260 260 L30 260 A230 230 0 0 1 97.4 97.4Z" fill="#fffdf8" stroke="#222326" stroke-width="3"/>
+<path d="M260 260 L30 260 A230 230 0 0 1 97.4 97.4Z" fill="#ff9800" stroke="#222326" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.5333;0.5833;0.9500;1.0000" dur="12s" repeatCount="indefinite"/></path>
+<circle cx="107" cy="196.6" r="18" fill="#fff" stroke="#222326" stroke-width="2"/><text x="107" y="202.6" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#222326">7</text>
+<path d="M260 260 L97.4 97.4 A230 230 0 0 1 260 30Z" fill="#fffdf8" stroke="#222326" stroke-width="3"/>
+<path d="M260 260 L97.4 97.4 A230 230 0 0 1 260 30Z" fill="#9e9e9e" stroke="#222326" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.6083;0.6583;0.9500;1.0000" dur="12s" repeatCount="indefinite"/></path>
+<circle cx="196.6" cy="107" r="18" fill="#fff" stroke="#222326" stroke-width="2"/><text x="196.6" y="113" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#222326">8</text>
+</svg>
