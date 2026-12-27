@@ -177,6 +177,8 @@ h3.sub { font-size:14px; letter-spacing:1px; text-transform:uppercase; color:var
   .topbar h1 { font-size:24px; }
   .modal-bg { padding:8px; align-items:flex-end; } .modal { padding:18px 14px; max-height:90vh; }
 }
+.qhide{margin:18px 0}.qhide>summary{display:inline-block;cursor:pointer;list-style:none;padding:12px 20px;border-radius:14px;background:#2bb3a6;color:#fff;font-weight:600}.qhide>summary::-webkit-details-marker{display:none}.qhide[open]>summary{margin-bottom:8px;opacity:.85}
+.callout{margin:14px 0;padding:14px 18px;border-radius:14px;background:rgba(240,122,106,.12);border-left:4px solid #f07a6a;font-weight:600}
 </style>
 </head>
 <body>
@@ -527,6 +529,10 @@ function textHtml(src){
     const bm = block.trim().match(/^\[\[blank:([\w-]+)\]\]$/);
     if (bm) return `<div data-blank="${esc(bm[1])}"></div>`;
     if (block.trim() === "[[wishmap]]") return `<div data-wishmap="1"></div>`;
+    const hm = block.trim().match(/^\[\[hide:(.+)\]\]$/);
+    if (hm) return `<details class="qhide"><summary>${inline(hm[1])}</summary>`;
+    if (block.trim() === "[[/hide]]") return `</details>`;
+    if (/^>\s/.test(block.trim())) return `<div class="callout">${block.trim().split("\n").map(l => inline(l.replace(/^>\s?/, ""))).join("<br>")}</div>`;
     const lines = block.split("\n");
     if (lines.every(l => /^\s*-\s+/.test(l))) return "<ul>" + lines.map(l => "<li>" + inline(l.replace(/^\s*-\s+/, "")) + "</li>").join("") + "</ul>";
     return lines.map(l => /^##\s+/.test(l) ? "<h3>" + inline(l.replace(/^##\s+/, "")) + "</h3>" : null).every(x => x)
