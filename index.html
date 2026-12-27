@@ -642,19 +642,22 @@ async function renderUsers(m, admin){
   if (error) return m.innerHTML = `<div class="empty">${t("error")}: ${esc(error.message)}</div>`;
   if (!data.length) return m.innerHTML = `<div class="card empty">${t("noStudents")}</div>`;
   window._users = Object.fromEntries(data.map(u => [u.id, u]));
+  const TM = await accTimes(P);
   const grey = 'style="color:var(--muted);opacity:.75"';
   const status = u => u.has_access
     ? `<span class="badge ok">${u.access_unlimited ? t("openForever") : t("openUntil") + " " + new Date(new Date(u.access_until).getTime()-1).toLocaleDateString("ru-RU")}</span>`
     : `<span ${grey}>${t("pending")}</span>`;
-  m.innerHTML = `<div class="card table-wrap"><table class="list"><tr><th>${t("name")}</th><th>${t("phone")} / ${t("email")}</th><th>${t("mail")}</th>${admin ? `<th>${t("role")}</th>` : ""}<th>${t("access")}</th><th>${t("term")}</th><th></th>${admin ? `<th>${t("uzLang")}</th><th></th>` : ""}</tr>
+  m.innerHTML = `<div class="card table-wrap"><table class="list"><tr><th>${t("name")}</th><th>${t("phone")} / ${t("email")}</th><th>${t("mail")}</th>${admin ? `<th>${t("role")}</th>` : ""}<th>${t("access")}</th><th>${accT("times")}</th><th>${t("term")}</th><th></th>${admin ? `<th>${t("uzLang")}</th><th></th>` : ""}</tr>
     ${data.map(u => `<tr ${u.has_access ? "" : grey}><td><b>${esc(u.last_name)} ${esc(u.first_name)}</b></td><td>${esc(u.phone||"")}<br><span class="muted">${esc(u.email||"")}</span></td>
       <td>${u.email_confirmed ? t("mailOk") : `<span>${t("mailNo")}</span>${admin ? `<br><button class="btn small ghost" onclick="confirmMail('${u.id}')">${t("confirmMail")}</button>` : ""}`}</td>
       ${admin ? `<td><select onchange="setRole('${u.id}',this.value)" style="min-width:110px"><option value="student" ${u.role==='student'?'selected':''}>${t("roleStudent")}</option><option value="teacher" ${u.role==='teacher'?'selected':''}>${t("roleTeacher")}</option></select></td>` : ""}
       <td>${status(u)}</td>
+      <td>${accCell(TM[u.id])}</td>
       <td><select id="term_${u.id}" style="min-width:120px"><option value="0">${t("forever")}</option><option value="1">${t("m1")}</option><option value="3">${t("m3")}</option><option value="6">${t("m6")}</option><option value="12">${t("y1")}</option></select></td>
       <td><div class="row" style="flex-wrap:nowrap"><button class="btn small" onclick="openAccess('${u.id}')">${t("openAcc")}</button>${u.has_access ? `<button class="btn small danger" onclick="closeAccess('${u.id}')">${t("closeAcc2")}</button>` : ""}</div></td>
       ${admin ? `<td>${u.uz_access ? `<span class="badge ok">${t("uzOn")}</span><br><button class="btn small ghost" onclick="setUz('${u.id}',false)">${t("closeAcc")}</button>` : `<span>${t("uzOff")}</span><br><button class="btn small" onclick="setUz('${u.id}',true)">${t("give")}</button>`}</td>
       <td><button class="btn small ghost" onclick="removeUser('${u.id}')">${t("del")}</button></td>` : ""}</tr>`).join("")}</table></div>`;
+  if (admin) accDeleted(P, m);
 }
 const okToast = d => { toast(d === "ok" ? t("saved") : t("error")); renderMain(); };
 async function openAccess(id){
@@ -671,6 +674,23 @@ async function removeUser(id){
   const { data } = await sb.rpc(P + "_remove_member", { p_user:id }); okToast(data);
 }
 async function setRole(id, role){ const { data } = await sb.rpc(P + "_set_role", { p_user:id, p_role:role }); toast(data === "ok" ? t("saved") : t("error")); }
+
+
+/* ========= Дата и время доступа ========= */
+const ACC_T = {
+  ru:{reg:"Регистрация",op:"Доступ открыт",cl:"Доступ закрыт",times:"Дата и время",del:"Удалённые пользователи",delAt:"Удалён",name:"Имя",mail:"Email"},
+  kz:{reg:"Тіркелді",op:"Қолжетімділік ашылды",cl:"Қолжетімділік жабылды",times:"Күні мен уақыты",del:"Жойылған пайдаланушылар",delAt:"Жойылды",name:"Аты-жөні",mail:"Email"},
+  uz:{reg:"Рўйхатдан ўтди",op:"Рухсат очилди",cl:"Рухсат ёпилди",times:"Сана ва вақт",del:"Ўчирилган фойдаланувчилар",delAt:"Ўчирилди",name:"Исм",mail:"Email"}
+};
+const accT = k => (ACC_T[String(S.lang || "ru").slice(0,2)] || ACC_T.ru)[k];
+const fmtDT = x => x ? new Date(x).toLocaleString("ru-RU", { timeZone:"Asia/Almaty", day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit" }) : "";
+async function accTimes(pref){ const { data } = await sb.rpc(pref + "_access_times"); return Object.fromEntries((data || []).map(r => [r.profile_id, r])); }
+function accCell(tm){ if (!tm) return ""; return `<div style="font-size:12px;line-height:1.55;white-space:nowrap;color:var(--muted)">${accT("reg")}: ${fmtDT(tm.registered_at)}${tm.opened_at ? `<br>${accT("op")}: ${fmtDT(tm.opened_at)}` : ""}${tm.closed_at ? `<br>${accT("cl")}: ${fmtDT(tm.closed_at)}` : ""}</div>`; }
+async function accDeleted(pref, host){
+  const { data } = await sb.rpc(pref + "_deleted_users");
+  if (!data || !data.length) return;
+  host.insertAdjacentHTML("beforeend", `<div class="card table-wrap" style="margin-top:16px"><h3 style="margin:0 0 10px">${accT("del")}</h3><table class="list"><tr><th>${accT("name")}</th><th>${accT("mail")}</th><th>${accT("reg")}</th><th>${accT("delAt")}</th></tr>${data.map(u => `<tr><td><b>${esc(u.last_name || "")} ${esc(u.first_name || "")}</b></td><td>${esc(u.email || "")}</td><td>${fmtDT(u.registered_at)}</td><td>${fmtDT(u.removed_at)}</td></tr>`).join("")}</table></div>`);
+}
 
 /* ========= Старт ========= */
 applyLang();
